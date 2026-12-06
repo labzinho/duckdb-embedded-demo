@@ -292,15 +292,15 @@ ls -lh dados/olist/
 
 ```
 total 121M
--rw-r--r-- 1 barbosa barbosa 8.7M Dec  6 11:29 olist_customers_dataset.csv
--rw-r--r-- 1 barbosa barbosa  59M Dec  6 11:29 olist_geolocation_dataset.csv
--rw-r--r-- 1 barbosa barbosa  15M Dec  6 11:29 olist_order_items_dataset.csv
--rw-r--r-- 1 barbosa barbosa 5.6M Dec  6 11:29 olist_order_payments_dataset.csv
--rw-r--r-- 1 barbosa barbosa  14M Dec  6 11:29 olist_order_reviews_dataset.csv
--rw-r--r-- 1 barbosa barbosa  17M Dec  6 11:29 olist_orders_dataset.csv
--rw-r--r-- 1 barbosa barbosa 2.3M Dec  6 11:29 olist_products_dataset.csv
--rw-r--r-- 1 barbosa barbosa 171K Dec  6 11:29 olist_sellers_dataset.csv
--rw-r--r-- 1 barbosa barbosa 2.6K Dec  6 11:29 product_category_name_translation.csv
+-rw-r--r-- 1 barbosa barbosa 8.7M Dec  6 11:45 olist_customers_dataset.csv
+-rw-r--r-- 1 barbosa barbosa  59M Dec  6 11:45 olist_geolocation_dataset.csv
+-rw-r--r-- 1 barbosa barbosa  15M Dec  6 11:45 olist_order_items_dataset.csv
+-rw-r--r-- 1 barbosa barbosa 5.6M Dec  6 11:45 olist_order_payments_dataset.csv
+-rw-r--r-- 1 barbosa barbosa  14M Dec  6 11:45 olist_order_reviews_dataset.csv
+-rw-r--r-- 1 barbosa barbosa  17M Dec  6 11:45 olist_orders_dataset.csv
+-rw-r--r-- 1 barbosa barbosa 2.3M Dec  6 11:45 olist_products_dataset.csv
+-rw-r--r-- 1 barbosa barbosa 171K Dec  6 11:45 olist_sellers_dataset.csv
+-rw-r--r-- 1 barbosa barbosa 2.6K Dec  6 11:45 product_category_name_translation.csv
 ```
 
 Nove CSVs, um por tabela do modelo acima. O maior, `olist_geolocation_dataset.csv`, tem os CEPs com latitude e longitude e não será usado neste roteiro.
@@ -528,7 +528,7 @@ ls -lh olist.duckdb
 
 ```
 62M	total
--rw-r--r-- 1 barbosa barbosa 27M Dec  6 11:29 olist.duckdb
+-rw-r--r-- 1 barbosa barbosa 27M Dec  6 11:46 olist.duckdb
 ```
 
 Os oito CSVs somam 62 MB; o banco com as mesmas oito tabelas, menos da metade, mesmo com os identificadores de 32 caracteres, que quase não comprimem. A diferença é **compressão colunar**, assunto da seção 5. O arquivo `olist.duckdb` aparece no explorador de arquivos do code-server; ele é o banco inteiro — tabelas, índices e metadados —, e pode ser copiado para outra máquina como qualquer arquivo.
@@ -585,9 +585,9 @@ ls -lh dados/historico/
 ```
 
 ```
-Run Time (s): real 6.029 user 5.603769 sys 0.419178
+Run Time (s): real 5.944 user 5.652674 sys 0.429971
 total 877M
--rw-r--r-- 1 barbosa barbosa 877M Dec  6 11:29 itens.csv
+-rw-r--r-- 1 barbosa barbosa 877M Dec  6 11:46 itens.csv
 ```
 
 Dez milhões de linhas num CSV de quase 1 GB. Os preços são `DECIMAL(10,2)`, e não `DOUBLE`: dinheiro tem duas casas decimais exatas, e uma soma de `DOUBLE` feita em paralelo pode variar na última casa conforme a ordem em que as parcelas são somadas.
@@ -609,10 +609,10 @@ ls -lh dados/historico/
 ```
 
 ```
-Run Time (s): real 4.632 user 5.643040 sys 0.520719
+Run Time (s): real 3.265 user 5.667944 sys 0.474881
 total 1.1G
--rw-r--r-- 1 barbosa barbosa 877M Dec  6 11:29 itens.csv
--rw-r--r-- 1 barbosa barbosa 187M Dec  6 11:29 itens.parquet
+-rw-r--r-- 1 barbosa barbosa 877M Dec  6 11:46 itens.csv
+-rw-r--r-- 1 barbosa barbosa 187M Dec  6 11:46 itens.parquet
 ```
 
 O mesmo conteúdo, em cerca de um quinto do espaço, e agora com os tipos gravados no próprio arquivo.
@@ -641,7 +641,7 @@ SQL
 │ RJ      │  155799791.67 │
 │ MG      │  141084338.02 │
 └─────────┴───────────────┘
-Run Time (s): real 1.049 user 1.851446 sys 0.159880
+Run Time (s): real 1.052 user 1.849982 sys 0.158650
 ```
 
 ```sh
@@ -664,7 +664,7 @@ SQL
 │ RJ      │  155799791.67 │
 │ MG      │  141084338.02 │
 └─────────┴───────────────┘
-Run Time (s): real 0.038 user 0.064251 sys 0.006670
+Run Time (s): real 0.039 user 0.061038 sys 0.011922
 ```
 
 Mesma resposta, até o centavo, numa fração do tempo. Três razões:
@@ -772,8 +772,8 @@ WHERE data_pedido >= '2025-12-01'"
 
 ```
 ╭─ Summary ───────────╮
-│ Total Time: 0.0550s │
-│ Data Read: 121.1 MB │
+│ Total Time: 0.0557s │
+│ Data Read: 127.7 MB │
 ╰─────────────────────╯
 ╭─ Ungrouped Aggregate ───────────────────────────╮
 │ Aggregates: sum(#0)                             │
@@ -814,7 +814,7 @@ SQL
 ```
 
 ```
-Run Time (s): real 3.154 user 4.881852 sys 0.712790
+Run Time (s): real 2.925 user 4.953564 sys 0.677023
 ```
 
 ```sh
@@ -850,7 +850,7 @@ WHERE data_pedido >= '2025-12-01'"
 
 ```
 ╭─ Summary ───────────╮
-│ Total Time: 0.0070s │
+│ Total Time: 0.0072s │
 │ Data Read:   1.6 MB │
 ╰─────────────────────╯
 ╭─ Ungrouped Aggregate ───────────────────────────╮
@@ -894,7 +894,7 @@ ls dados/historico/particionado/ano=2025/mes=12/
 ```
 
 ```
-Run Time (s): real 2.473 user 4.248055 sys 0.687048
+Run Time (s): real 2.468 user 4.250474 sys 0.668885
 dados/historico/particionado
 ├── ano=2017
 │   ├── mes=1
@@ -922,7 +922,7 @@ WHERE ano = 2025 AND mes = 12"
 
 ```
 ╭─ Summary ───────────╮
-│ Total Time: 0.0100s │
+│ Total Time: 0.0101s │
 │ Data Read: 207.1 kB │
 ╰─────────────────────╯
 ╭─ Ungrouped Aggregate ───────────────────────────────────────╮
@@ -1273,8 +1273,8 @@ ls -lh olist.duckdb
 ```
 
 ```
-Run Time (s): real 1.946 user 3.108925 sys 0.161643
--rw-r--r-- 1 barbosa barbosa 175M Dec  6 11:30 olist.duckdb
+Run Time (s): real 1.728 user 3.123807 sys 0.137864
+-rw-r--r-- 1 barbosa barbosa 175M Dec  6 11:46 olist.duckdb
 ```
 
 ### 5.c. Compressão, coluna por coluna
@@ -1353,7 +1353,7 @@ SQL
 ```
 
 ```
-Run Time (s): real 0.000 user 0.000197 sys 0.000047
+Run Time (s): real 0.000 user 0.000270 sys 0.000029
 ┌────────────────────┬────────────┬───────────────┐
 │     categoria      │ vendedores │  faturamento  │
 │      varchar       │   int64    │ decimal(38,2) │
@@ -1362,8 +1362,8 @@ Run Time (s): real 0.000 user 0.000197 sys 0.000047
 │ relogios_presentes │        101 │  106756492.50 │
 │ cama_mesa_banho    │        196 │   92056813.00 │
 └────────────────────┴────────────┴───────────────┘
-Run Time (s): real 0.304 user 0.283159 sys 0.020991
-Run Time (s): real 0.001 user 0.000000 sys 0.000742
+Run Time (s): real 0.304 user 0.272745 sys 0.030979
+Run Time (s): real 0.001 user 0.000899 sys 0.000000
 ┌────────────────────┬────────────┬───────────────┐
 │     categoria      │ vendedores │  faturamento  │
 │      varchar       │   int64    │ decimal(38,2) │
@@ -1372,7 +1372,7 @@ Run Time (s): real 0.001 user 0.000000 sys 0.000742
 │ relogios_presentes │        101 │  106756492.50 │
 │ cama_mesa_banho    │        196 │   92056813.00 │
 └────────────────────┴────────────┴───────────────┘
-Run Time (s): real 0.145 user 0.282391 sys 0.003153
+Run Time (s): real 0.143 user 0.280326 sys 0.002926
 ```
 
 Com duas threads, o tempo `real` cai para cerca da metade, enquanto o `user` (a soma do tempo de CPU de todas as threads) fica parecido: o mesmo trabalho, dividido entre dois núcleos. Numa máquina com 32 núcleos, a mesma consulta usaria os 32, sem mudar uma linha.
@@ -1395,7 +1395,7 @@ GROUP BY ALL"
 
 ```
 ╭─ Summary ───────────╮
-│ Total Time: 0.0172s │
+│ Total Time: 0.0171s │
 │ Data Read:   7.0 MB │
 ╰─────────────────────╯
 ╭─ Projection ──────────────────────────────────────────────────────────╮
@@ -1468,13 +1468,13 @@ ls olist.duckdb.tmp
 ```
 
 ```
-Run Time (s): real 0.000 user 0.000112 sys 0.000000
-Run Time (s): real 0.000 user 0.000327 sys 0.000000
-386M	olist.duckdb.tmp
-740M	olist.duckdb.tmp
-741M	olist.duckdb.tmp
-Run Time (s): real 4.172 user 6.851594 sys 1.180005
-Run Time (s): real 0.002 user 0.001478 sys 0.000000
+Run Time (s): real 0.000 user 0.000103 sys 0.000007
+Run Time (s): real 0.000 user 0.000238 sys 0.000017
+390M	olist.duckdb.tmp
+751M	olist.duckdb.tmp
+752M	olist.duckdb.tmp
+Run Time (s): real 4.162 user 6.807261 sys 1.192997
+Run Time (s): real 0.003 user 0.001769 sys 0.000135
 ls: cannot access 'olist.duckdb.tmp': No such file or directory
 ```
 
@@ -1527,7 +1527,7 @@ wait
 
 ```
 IO Error:
-Could not set lock on file "/home/barbosa/project/olist.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 811). See also https://duckdb.org/docs/current/connect/concurrency
+Could not set lock on file "/home/barbosa/project/olist.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 827). See also https://duckdb.org/docs/current/connect/concurrency
 ```
 
 O arquivo está travado (*lock*) pelo processo que o abriu para escrita, e o erro diz qual é. Sem um servidor para coordenar, o DuckDB garante a consistência do arquivo do jeito mais simples: **um processo de cada vez**.
@@ -1694,7 +1694,7 @@ PY
 ```
 
 ```
-pandas     4.44 s
+pandas     4.43 s
 arrow      0.50 s
 (10000000, 7) (10000000, 7)
 consulta   0.11 s
@@ -1823,7 +1823,7 @@ AWS_ACCESS_KEY_ID=lab
 AWS_DEFAULT_REGION=us-east-1
 AWS_ENDPOINT_URL=http://localhost:9000
 AWS_SECRET_ACCESS_KEY=lab-secret
-2026-12-06 11:29:40 lakehouse
+2026-12-06 11:45:46 lakehouse
 ```
 
 > No Amazon S3 de verdade, as únicas mudanças seriam as credenciais e a ausência de `AWS_ENDPOINT_URL`. Todo o resto desta seção vale igual.
@@ -1882,16 +1882,16 @@ aws s3 ls --recursive --human-readable s3://lakehouse/historico/
 ```
 
 ```
-Run Time (s): real 2.497 user 3.582729 sys 0.463180
-2026-12-06 11:30:49   20.4 MiB historico/ano=2017/data_0.parquet
-2026-12-06 11:30:49   20.4 MiB historico/ano=2018/data_0.parquet
-2026-12-06 11:30:49   20.4 MiB historico/ano=2019/data_0.parquet
-2026-12-06 11:30:48   20.5 MiB historico/ano=2020/data_0.parquet
-2026-12-06 11:30:49   20.5 MiB historico/ano=2021/data_0.parquet
-2026-12-06 11:30:49   20.4 MiB historico/ano=2022/data_0.parquet
-2026-12-06 11:30:48   20.5 MiB historico/ano=2023/data_0.parquet
-2026-12-06 11:30:48   20.5 MiB historico/ano=2024/data_0.parquet
-2026-12-06 11:30:48   20.4 MiB historico/ano=2025/data_0.parquet
+Run Time (s): real 2.484 user 3.577685 sys 0.449441
+2026-12-06 11:47:09   20.4 MiB historico/ano=2017/data_0.parquet
+2026-12-06 11:47:09   20.4 MiB historico/ano=2018/data_0.parquet
+2026-12-06 11:47:09   20.4 MiB historico/ano=2019/data_0.parquet
+2026-12-06 11:47:08   20.5 MiB historico/ano=2020/data_0.parquet
+2026-12-06 11:47:09   20.5 MiB historico/ano=2021/data_0.parquet
+2026-12-06 11:47:09   20.5 MiB historico/ano=2022/data_0.parquet
+2026-12-06 11:47:08   20.5 MiB historico/ano=2023/data_0.parquet
+2026-12-06 11:47:08   20.5 MiB historico/ano=2024/data_0.parquet
+2026-12-06 11:47:08   20.4 MiB historico/ano=2025/data_0.parquet
 ```
 
 Para o S3 não existem pastas: existem **chaves**, e `historico/ano=2017/data_0.parquet` é uma chave só, com barras no nome. As "pastas" que o console da AWS mostra são prefixos. No disco deste S3 local, as mesmas chaves viraram arquivos:
@@ -1942,7 +1942,7 @@ WHERE ano = 2025 AND data_pedido >= '2025-12-01'"
 │└───────────────────────────────────┘│
 └─────────────────────────────────────┘
 ╭─ Summary ───────────╮
-│ Total Time: 0.0684s │
+│ Total Time: 0.0642s │
 │ Data Read:   2.1 MB │
 ╰─────────────────────╯
 ╭─ Ungrouped Aggregate ────────────────────────────╮
@@ -2066,10 +2066,10 @@ aws s3 ls --recursive s3://lakehouse/ducklake/
 ```
 
 ```
-2026-12-06 11:30:50    2146519 ducklake/main/pedidos/ducklake-01a24bc3-c2e3-7630-9bd9-8630b2ed4e6d.parquet
-2026-12-06 11:30:50      21445 ducklake/main/pedidos/ducklake-01a24bc3-c465-79b1-a834-b4abc45cdeb3.parquet
-2026-12-06 11:30:50       2893 ducklake/main/pedidos/ducklake-01a24bc3-c466-797a-b857-2733ef042650-delete.parquet
-2026-12-06 11:30:50       3872 ducklake/main/pedidos/ducklake-01a24bc3-c483-7d73-9ddb-17c77f481c64-delete.parquet
+2026-12-06 11:47:10    2146519 ducklake/main/pedidos/ducklake-01a24bd2-b739-7aa1-94cf-07bb229350ce.parquet
+2026-12-06 11:47:10      21445 ducklake/main/pedidos/ducklake-01a24bd2-b8c0-76a1-86e1-be504ed5214a.parquet
+2026-12-06 11:47:10       2893 ducklake/main/pedidos/ducklake-01a24bd2-b8c1-7ab9-b242-7ad424069308-delete.parquet
+2026-12-06 11:47:10       3872 ducklake/main/pedidos/ducklake-01a24bd2-b8dc-73f6-a724-030ca54cae6f-delete.parquet
 ```
 
 Nenhum arquivo foi alterado; arquivos **novos** foram acrescentados. O `UPDATE` gravou as linhas novas num Parquet novo e marcou as antigas como apagadas num **arquivo de delete** (`-delete.parquet`); o `DELETE` gravou outro arquivo de delete. Cada snapshot no catálogo diz quais arquivos valem naquela versão. O catálogo é um banco DuckDB comum, que você pode abrir:
@@ -2135,14 +2135,14 @@ aws s3 ls s3://lakehouse/bronze/olist/
 ```
 
 ```
-2026-12-06 11:30:52    9033957 olist_customers_dataset.csv
-2026-12-06 11:30:52   15438671 olist_order_items_dataset.csv
-2026-12-06 11:30:52    5777138 olist_order_payments_dataset.csv
-2026-12-06 11:30:52   14451670 olist_order_reviews_dataset.csv
-2026-12-06 11:30:52   17654914 olist_orders_dataset.csv
-2026-12-06 11:30:52    2379446 olist_products_dataset.csv
-2026-12-06 11:30:52     174703 olist_sellers_dataset.csv
-2026-12-06 11:30:52       2613 product_category_name_translation.csv
+2026-12-06 11:47:12    9033957 olist_customers_dataset.csv
+2026-12-06 11:47:12   15438671 olist_order_items_dataset.csv
+2026-12-06 11:47:12    5777138 olist_order_payments_dataset.csv
+2026-12-06 11:47:12   14451670 olist_order_reviews_dataset.csv
+2026-12-06 11:47:12   17654914 olist_orders_dataset.csv
+2026-12-06 11:47:12    2379446 olist_products_dataset.csv
+2026-12-06 11:47:12     174703 olist_sellers_dataset.csv
+2026-12-06 11:47:12       2613 product_category_name_translation.csv
 ```
 
 ### 8.c. Prata e ouro, num arquivo SQL
@@ -2245,15 +2245,15 @@ aws s3 ls --recursive --human-readable s3://lakehouse/ouro/
 ```
 
 ```
-Run Time (s): real 0.000 user 0.000243 sys 0.000000
-Run Time (s): real 0.388 user 0.401566 sys 0.054479
-Run Time (s): real 0.221 user 0.195459 sys 0.014597
-Run Time (s): real 0.073 user 0.061630 sys 0.006191
-Run Time (s): real 0.010 user 0.007517 sys 0.001062
-2026-12-06 11:30:53    6.6 MiB prata/itens.parquet
-2026-12-06 11:30:53    7.9 MiB prata/pedidos.parquet
-2026-12-06 11:30:53    1.4 KiB ouro/entrega_avaliacao.parquet
-2026-12-06 11:30:53  136.2 KiB ouro/vendas_mensais.parquet
+Run Time (s): real 0.000 user 0.000235 sys 0.000036
+Run Time (s): real 0.380 user 0.391218 sys 0.055848
+Run Time (s): real 0.227 user 0.198762 sys 0.017350
+Run Time (s): real 0.066 user 0.058259 sys 0.009169
+Run Time (s): real 0.013 user 0.006854 sys 0.002249
+2026-12-06 11:47:14    6.6 MiB prata/itens.parquet
+2026-12-06 11:47:13    7.9 MiB prata/pedidos.parquet
+2026-12-06 11:47:14    1.4 KiB ouro/entrega_avaliacao.parquet
+2026-12-06 11:47:14  136.2 KiB ouro/vendas_mensais.parquet
 ```
 
 ### 8.e. Consumindo a camada ouro
