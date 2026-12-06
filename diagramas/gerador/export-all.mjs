@@ -1,4 +1,5 @@
-// node export-all.mjs <dir_saida> [nome ...]  → <nome>.svg + <nome>.excalidraw (+ prev/<nome>.png)
+// node export-all.mjs <dir_saida> [nome ...]  → <nome>.svg + <nome>.excalidraw (+ prev/<nome>.png e prev/<nome>-880.png)
+// Falha se algum SVG passar de 1200 px de largura ou tiver fonte abaixo de 20 px (regras do CLAUDE.md).
 // Usa o Excalidraw (API de skeleton) num Chromium headless do Playwright.
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -10,6 +11,8 @@ const OUT = path.resolve(process.argv[2]);
 let names = process.argv.slice(3);
 if (!names.length) names = fs.readdirSync("scenes").filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4)).sort();
 fs.mkdirSync("prev", { recursive: true });
+const LARGURA_MAX = 1200; // CLAUDE.md: o GitHub mostra o README numa coluna de ~880 px
+let falhas = 0;
 const scenes = {};
 for (const nm of names) scenes[nm] = (await import(`./scenes/${nm}.mjs?${Date.now()}`)).default;
 
@@ -49,11 +52,23 @@ for (const [nm, els] of Object.entries(scenes)) {
   fs.writeFileSync(`${OUT}/${nm}.svg`, res.svg);
   fs.writeFileSync(`${OUT}/${nm}.excalidraw`, res.scene);
   const w = Math.ceil(+res.w), h = Math.ceil(+res.h);
+  // prévia como o GitHub mostra: 880 px de largura (ou a largura real, se menor)
+  const larg = Math.min(w, 880), alt = Math.ceil(h * larg / w);
   const p2 = await browser.newPage({ viewport: { width: w, height: h } });
   await p2.goto(`file://${OUT}/${nm}.svg`);
   await p2.screenshot({ path: `prev/${nm}.png` });
   await p2.close();
-  console.log("ok", nm, `${w}x${h}`);
+  const p3 = await browser.newPage({ viewport: { width: larg, height: alt } });
+  await p3.setContent(`<body style="margin:0"><img src="data:image/svg+xml;base64,${Buffer.from(res.svg).toString("base64")}" style="width:${larg}px;display:block"></body>`);
+  await p3.waitForTimeout(300);
+  await p3.screenshot({ path: `prev/${nm}-880.png` });
+  await p3.close();
+  const fontes = [...res.svg.matchAll(/font-size="([0-9.]+)/g)].map((m) => +m[1]);
+  const fmin = Math.min(...fontes), efetiva = (fmin * larg / w).toFixed(1);
+  const ok = w <= LARGURA_MAX && fmin >= 20;
+  if (!ok) falhas++;
+  console.log(ok ? "ok   " : "FALHA", nm, `${w}x${h}`, `fonte mín ${fmin}px (${efetiva}px efetivos a ${larg}px)`);
 }
 await browser.close();
 srv.close();
+if (falhas) { console.log(`${falhas} diagrama(s) fora das regras de legibilidade`); process.exit(1); }

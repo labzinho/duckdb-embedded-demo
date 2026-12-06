@@ -216,7 +216,7 @@ A maioria dos bancos que você conhece — PostgreSQL, MySQL, Oracle, ClickHouse
 
 O DuckDB é **embutido** (*in-process*): é uma biblioteca que roda dentro do processo de quem a usa. Quando um script Python faz `import duckdb`, o banco passa a existir ali dentro, na mesma memória do script. Não há servidor, não há rede, e o resultado de uma consulta pode ser entregue ao Python sem cópia.
 
-![À esquerda, o modelo cliente-servidor: a aplicação envia SQL pela rede a um processo de banco separado, que lê os dados do disco dele e devolve o resultado serializado. À direita, o modelo embutido: o DuckDB é uma biblioteca dentro do processo da aplicação, que lê arquivos CSV, Parquet e objetos S3 diretamente e entrega o resultado na própria memória do processo](diagramas/01a-embutido-vs-cliente-servidor.svg)
+![Em cima, o modelo cliente-servidor: a aplicação envia SQL pela rede a um processo de banco separado, que lê os dados do disco dele e devolve o resultado serializado. Embaixo, o modelo embutido: o DuckDB é uma biblioteca dentro do processo da aplicação, que lê arquivos CSV, Parquet e objetos S3 diretamente e entrega o resultado na própria memória do processo](diagramas/01a-embutido-vs-cliente-servidor.svg)
 
 A ideia não é nova: o **SQLite** é embutido há mais de vinte anos, e é provavelmente o banco mais instalado do mundo, em todo celular e navegador. Mas o SQLite é **transacional** (OLTP): guarda linha a linha e é ótimo para buscar e alterar poucos registros. O DuckDB é o equivalente **analítico** (OLAP): guarda coluna a coluna e é feito para varrer milhões de linhas e agregar. Por isso costuma ser apresentado como *"o SQLite da análise de dados"*.
 
@@ -266,7 +266,7 @@ Em comum: o DuckDB **não é dono dos dados**. Eles ficam em arquivos abertos, q
 
 A [Olist](https://olist.com/) conecta pequenos lojistas aos grandes marketplaces brasileiros. Em 2018 ela publicou um conjunto de dados real e anonimizado com cerca de **100 mil pedidos** feitos entre 2016 e 2018: quem comprou, o que comprou, de quem, como pagou, quando chegou e que nota deu à entrega. É uma das bases públicas mais usadas para ensinar análise de dados no Brasil.
 
-![O modelo de dados da Olist: no centro, pedidos; ligados a ele, clientes (pelo customer_id), itens (pelo order_id), pagamentos e avaliações; os itens ligam-se a produtos e a vendedores; os produtos à tradução das categorias](diagramas/01e-modelo-olist.svg)
+![O modelo de dados da Olist: no centro, pedidos; ligados a ele, clientes (pelo customer_id), itens (pelo order_id), pagamentos e avaliações; os itens ligam-se a produtos e a vendedores. As setas ligam colunas de mesmo nome](diagramas/01e-modelo-olist.svg)
 
 Você é a pessoa de dados da Olist. O time de negócio quer respostas — onde se vende mais, que categorias lideram em cada estado, como evoluiu o faturamento, se o atraso na entrega derruba a nota do cliente — e você tem os CSVs, um terminal e nenhum cluster. Ao longo do roteiro, as mesmas perguntas vão passar por CSV, Parquet, tabelas do DuckDB, DataFrames e, no fim, por um data lake em S3.
 
@@ -1334,7 +1334,7 @@ duckdb -c "SELECT current_setting('threads') AS threads, current_setting('memory
 └─────────┴─────────┘
 ```
 
-![Execução paralela: a tabela dividida em morsels; duas threads pegam morsels da fila, cada uma faz a varredura, o filtro e a agregação parcial do seu pedaço; no fim, as agregações parciais são combinadas num resultado só](diagramas/05b-execucao-paralela.svg)
+![Execução paralela: a tabela dividida em morsels; cada morsel vai para a próxima thread livre (thread 1 ou thread 2), cada uma faz a varredura, o filtro e a agregação parcial do seu pedaço; no fim, as agregações parciais são combinadas num resultado só](diagramas/05b-execucao-paralela.svg)
 
 Compare a mesma consulta com uma e com duas threads:
 
@@ -1700,7 +1700,7 @@ arrow      0.50 s
 consulta   0.11 s
 ```
 
-![À esquerda, DuckDB para pandas: os vetores colunares do DuckDB são convertidos valor a valor para os arrays do pandas, com cópia e conversão de tipos. À direita, DuckDB para Arrow: o formato em memória do Arrow é colunar como o do DuckDB, e os buffers são entregues quase sem conversão; Polars e PyArrow leem os mesmos buffers](diagramas/06-arrow-zero-copy.svg)
+![Em cima, DuckDB para pandas: os vetores colunares do DuckDB são convertidos valor a valor para os arrays do pandas, com cópia e conversão de tipos, em 4,4 s. Embaixo, DuckDB para Arrow: o formato em memória do Arrow é colunar como o do DuckDB, e os buffers são entregues quase sem conversão; Polars, PyArrow e o próprio DuckDB leem os mesmos buffers, em 0,5 s](diagramas/06-arrow-zero-copy.svg)
 
 O **Apache Arrow** é um formato padrão de dados colunares **em memória**, como o Parquet é em disco. O DuckDB, o Polars, o PyArrow e o Spark falam Arrow; por isso, entregar um resultado em Arrow é quase só passar ponteiros para os mesmos blocos de memória (*zero-copy*). Para o pandas, cada valor precisa ser convertido para a representação dele. Com dez milhões de linhas, a diferença passa de uma ordem de grandeza.
 
