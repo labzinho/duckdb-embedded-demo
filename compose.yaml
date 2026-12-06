@@ -1,0 +1,17 @@
+#
+# Execução local do laboratório (Apêndice C do README): um container com o
+# code-server, o DuckDB e um S3 local, com os CSVs da Olist copiados para a
+# pasta do projeto no primeiro boot.
+#
+#   docker compose up -d
+#
+# Depois, abra http://localhost:8080 no navegador. Só a porta 8080 é publicada;
+# o S3 local (porta 9000) fica restrito ao container.
+#
+name: duckdb-embedded-demo
+services:
+  duckdb-lab:
+    container_name: duckdb-lab
+    image: ghcr.io/labzinho/duckdb-lab-docker-image:${IMAGE_TAG:-latest}
+    ports:
+      - "8080:8080"
